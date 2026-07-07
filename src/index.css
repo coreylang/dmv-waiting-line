@@ -1,0 +1,436 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Page surface: a calm cool background with a faint civic dot-grid ---- */
+:root {
+  --page-bg: #eef2f8;
+}
+.dark {
+  --page-bg: #090e18;
+}
+body {
+  background-color: var(--page-bg);
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+.dark body {
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+}
+
+/* Shared focus ring for keyboard users (quality floor) */
+.focusable:focus-visible,
+.btn:focus-visible,
+.tab-btn:focus-visible,
+.service-card:focus-visible,
+select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Monospaced, tabular treatment for every ticket code and figure. */
+  .code {
+    @apply font-mono tabular-nums tracking-tight;
+  }
+
+  /* ---- Segmented-control nav ---- */
+  .tab-btn {
+    @apply inline-flex items-center gap-2 border-0 bg-transparent text-slate-500
+           px-3.5 py-1.5 rounded-lg cursor-pointer text-sm font-semibold transition-all;
+  }
+  .tab-btn:hover {
+    @apply text-slate-800;
+  }
+  .tab-btn.active {
+    @apply bg-white text-blue-700 shadow-seg;
+  }
+
+  /* ---- Kiosk service cards ---- */
+  .service-card {
+    @apply bg-white border border-slate-200/80 border-l-[3px] rounded-2xl p-5
+           cursor-pointer text-left transition-all duration-200 relative overflow-hidden shadow-card;
+  }
+  .service-card:hover {
+    @apply -translate-y-[3px] shadow-card-hover;
+  }
+  .service-card .prefix {
+    @apply inline-grid place-items-center w-12 h-12 rounded-xl font-mono font-bold text-xl
+           text-[#04121f] mb-4 shadow-xs ring-1 ring-black/5;
+  }
+  .service-card h3 {
+    @apply mb-1 text-[17px] font-semibold tracking-tight;
+  }
+  .service-card .waiting {
+    @apply inline-flex items-center gap-1.5 text-[13px] text-slate-500 font-medium;
+  }
+  .service-card .go {
+    @apply absolute top-5 right-5 text-slate-300 transition-all duration-200
+           opacity-0 -translate-x-1;
+  }
+  .service-card:hover .go {
+    @apply opacity-100 translate-x-0 text-blue-500;
+  }
+
+  /* ---- Ticket stub (always a white paper stub) ---- */
+  .ticket {
+    @apply relative max-w-[380px] mx-auto mt-9 bg-white text-slate-900 rounded-2xl
+           px-7 pt-0 pb-7 text-center shadow-elevated ring-1 ring-black/5 overflow-hidden;
+  }
+  .ticket .accent {
+    @apply h-1.5 -mx-7 mb-6;
+  }
+  .ticket .cat {
+    @apply text-[12px] font-semibold tracking-[2px] uppercase text-slate-500;
+  }
+  .ticket .num {
+    @apply code text-[68px] font-extrabold leading-none my-2;
+  }
+  .ticket .meta {
+    @apply text-[13px] text-slate-500;
+  }
+  .ticket .ahead {
+    @apply mt-4 inline-block text-sm font-semibold text-blue-700
+           bg-blue-50 rounded-full px-4 py-1.5;
+  }
+  /* Perforated tear line with cut-out notches that read as the page behind the stub. */
+  .ticket .tear {
+    @apply relative mt-6 -mx-7;
+    border-top: 2px dashed #cbd5e1;
+  }
+  .ticket .tear::before,
+  .ticket .tear::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: var(--page-bg);
+    transform: translateY(-50%);
+  }
+  .ticket .tear::before {
+    left: -11px;
+  }
+  .ticket .tear::after {
+    right: -11px;
+  }
+  .ticket .barcode {
+    @apply h-11 mt-6 mx-auto max-w-[220px] rounded-[2px];
+    background-image: repeating-linear-gradient(
+      90deg,
+      #0f172a 0,
+      #0f172a 2px,
+      transparent 2px,
+      transparent 4px,
+      #0f172a 4px,
+      #0f172a 7px,
+      transparent 7px,
+      transparent 9px
+    );
+  }
+  .ticket .scan {
+    @apply code text-xs tracking-[4px] text-slate-500 mt-2.5;
+  }
+
+  /* ---- Generic panel ---- */
+  .card {
+    @apply bg-white border border-slate-200/80 rounded-2xl p-6 shadow-card;
+  }
+  .card h3 {
+    @apply mb-4 text-[13px] font-semibold text-slate-500 uppercase tracking-[0.08em];
+  }
+
+  /* ---- Form controls ---- */
+  select {
+    @apply text-sm rounded-lg pl-3.5 pr-9 py-2.5 border border-slate-200 bg-white
+           text-slate-900 cursor-pointer shadow-xs font-medium transition-colors
+           appearance-none bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.65rem center;
+  }
+  select:hover {
+    @apply border-slate-300;
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 text-sm rounded-xl px-4 py-2.5
+           font-semibold border-0 cursor-pointer transition-all duration-150 shadow-xs;
+  }
+  .btn:active {
+    @apply translate-y-px;
+  }
+  .btn:disabled {
+    @apply opacity-40 cursor-not-allowed shadow-none;
+  }
+  .btn-primary {
+    @apply bg-blue-600 text-white;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.3), 0 4px 12px -2px rgba(37, 99, 235, 0.35);
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-blue-700 -translate-y-px;
+  }
+  .btn-green {
+    @apply bg-emerald-600 text-white;
+    box-shadow: 0 1px 2px rgba(5, 150, 105, 0.3), 0 4px 12px -2px rgba(5, 150, 105, 0.3);
+  }
+  .btn-green:hover:not(:disabled) {
+    @apply bg-emerald-700 -translate-y-px;
+  }
+  .btn-ghost {
+    @apply bg-white border border-slate-200 text-slate-600;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    @apply text-slate-900 border-slate-300 -translate-y-px shadow-card;
+  }
+
+  /* Icon button (theme toggle) */
+  .icon-btn {
+    @apply w-10 h-10 rounded-xl grid place-items-center cursor-pointer transition-all
+           border border-slate-200 bg-white text-slate-600 shadow-xs
+           hover:border-slate-300 hover:-translate-y-px hover:shadow-card;
+  }
+
+  /* ---- Now serving (rich navy → blue, theme-independent) ---- */
+  .now-serving {
+    @apply relative text-center rounded-2xl p-7 text-slate-50 overflow-hidden
+           bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 14px 32px -10px rgba(30, 58, 138, 0.55);
+  }
+  .now-serving .label {
+    @apply inline-flex items-center gap-2 text-[11px] uppercase tracking-[2px] font-semibold text-blue-100/90;
+  }
+  .now-serving .big {
+    @apply code text-[56px] font-extrabold leading-[1.05] my-1.5;
+  }
+  .now-serving .sub {
+    @apply text-[13px] text-blue-100/85;
+  }
+  .live-dot {
+    @apply inline-block w-2 h-2 rounded-full bg-emerald-400 animate-livepulse;
+  }
+
+  /* ---- Waiting queue list ---- */
+  .queue-item {
+    @apply flex items-center gap-3 px-3 py-2.5 bg-slate-50 border border-slate-200/70
+           rounded-xl text-sm transition-colors;
+  }
+  .queue-item:hover {
+    @apply bg-slate-100;
+  }
+  .queue-item .tnum {
+    @apply code font-bold text-base min-w-[60px];
+  }
+  .queue-item .tcat {
+    @apply text-slate-500 text-xs;
+  }
+  .queue-item .twait {
+    @apply code ml-auto text-slate-400 text-xs;
+  }
+  .pill {
+    @apply code text-[11px] px-2 py-0.5 rounded-md font-bold ring-1 ring-black/5;
+  }
+  .empty {
+    @apply text-slate-400 text-sm text-center py-10;
+  }
+
+  /* ---- Stat tiles ---- */
+  .stat {
+    @apply bg-white border border-slate-200/80 rounded-2xl px-5 py-4 flex-1 min-w-[130px] shadow-card;
+  }
+  .stat .n {
+    @apply code text-[28px] font-extrabold leading-none;
+  }
+  .stat .l {
+    @apply text-[11px] text-slate-500 uppercase tracking-[0.07em] font-semibold mt-1.5;
+  }
+
+  /* ---- Display board ---- */
+  .board-card {
+    @apply relative bg-white border border-slate-200/80 rounded-2xl p-7 text-center
+           shadow-card transition-all overflow-hidden;
+  }
+  .board-card.live {
+    @apply border-emerald-400/70 -translate-y-0.5;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5),
+      0 18px 40px -12px rgba(16, 185, 129, 0.35),
+      0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  }
+  .board-card.live::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 to-emerald-600;
+  }
+  .board-card .counter-name {
+    @apply inline-flex items-center justify-center gap-2 text-[13px] text-slate-500 uppercase tracking-[0.08em] font-semibold;
+  }
+  .board-card .serving-num {
+    @apply code text-[64px] font-extrabold leading-none my-2.5;
+  }
+  .board-card .idle {
+    @apply text-[22px] text-slate-400 font-semibold my-[22px];
+  }
+  /* ---- Reports: bar charts (dependency-free) ---- */
+  .rep-track {
+    @apply h-3 rounded-full bg-slate-100 overflow-hidden;
+  }
+  .rep-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+  .rep-legend-dot {
+    @apply inline-block w-2.5 h-2.5 rounded-[3px] shrink-0;
+  }
+  /* Vertical throughput bars */
+  .vbar {
+    @apply w-full rounded-t-[4px] bg-blue-600 transition-all duration-500 min-h-[3px]
+           hover:bg-blue-500;
+  }
+  .dark .rep-track {
+    @apply bg-slate-700;
+  }
+  .dark .vbar {
+    @apply bg-blue-500 hover:bg-blue-400;
+  }
+
+  /* Segmented control (layout toggle) */
+  .seg {
+    @apply inline-flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800
+           border border-slate-200/70 dark:border-slate-700;
+  }
+
+  /* ---- Display board: one-line vertical rows ---- */
+  .board-list {
+    @apply flex flex-col gap-3;
+  }
+  .board-row {
+    @apply flex items-center gap-5 bg-white border border-slate-200/80
+           border-l-4 border-l-transparent rounded-2xl px-6 py-5 shadow-card transition-all;
+  }
+  .board-row.live {
+    @apply border-l-emerald-500;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35),
+      0 14px 30px -14px rgba(16, 185, 129, 0.4), 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+  }
+  .board-row .row-num {
+    @apply code text-[46px] font-extrabold leading-none min-w-[160px];
+  }
+  .board-row .row-num.dim {
+    @apply text-slate-300 text-[34px];
+  }
+  .board-row .row-svc {
+    @apply text-lg font-semibold text-slate-600 truncate;
+  }
+  .board-row .row-svc.dim {
+    @apply text-slate-400 font-medium;
+  }
+  .board-row .row-counter {
+    @apply ml-auto shrink-0 inline-flex items-center gap-2 text-sm font-bold uppercase
+           tracking-[0.06em] text-slate-500 bg-slate-100 rounded-xl px-4 py-2.5;
+  }
+  .board-row.live .row-counter {
+    @apply text-emerald-700 bg-emerald-50;
+  }
+
+  .next-chip {
+    @apply bg-white border border-slate-200/80 rounded-xl px-5 py-3.5 shadow-card
+           transition-all hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+  .next-chip .nc-num {
+    @apply code text-[28px] font-extrabold leading-none;
+  }
+  .next-chip small {
+    @apply block text-[11px] text-slate-500 font-semibold tracking-wide mt-1;
+  }
+
+  /* ================= Dark-theme overrides ================= */
+  .tab-btn.active {
+    @apply bg-white text-blue-700;
+  }
+  .dark .tab-btn {
+    @apply text-slate-400;
+  }
+  .dark .tab-btn:hover {
+    @apply text-slate-100;
+  }
+  .dark .tab-btn.active {
+    @apply bg-slate-700 text-white;
+  }
+
+  .dark .service-card,
+  .dark .card,
+  .dark .stat,
+  .dark .board-card,
+  .dark .board-row,
+  .dark .next-chip {
+    @apply bg-slate-800/90 border-slate-700;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  .dark .board-row {
+    @apply border-l-transparent;
+  }
+  .dark .board-row.live {
+    @apply border-l-emerald-500;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3),
+      0 14px 30px -14px rgba(16, 185, 129, 0.32);
+  }
+  .dark .board-row .row-svc {
+    @apply text-slate-300;
+  }
+  .dark .board-row .row-num.dim {
+    @apply text-slate-600;
+  }
+  .dark .board-row .row-svc.dim {
+    @apply text-slate-500;
+  }
+  .dark .board-row .row-counter {
+    @apply bg-slate-700 text-slate-300;
+  }
+  .dark .board-row.live .row-counter {
+    @apply bg-emerald-500/15 text-emerald-300;
+  }
+  .dark .service-card:hover,
+  .dark .next-chip:hover {
+    box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
+  }
+  .dark select {
+    @apply bg-slate-700 border-slate-600 text-slate-100;
+  }
+  .dark select:hover {
+    @apply border-slate-500;
+  }
+  .dark .btn-ghost {
+    @apply bg-slate-800 border-slate-600 text-slate-300;
+  }
+  .dark .btn-ghost:hover:not(:disabled) {
+    @apply text-slate-100 border-slate-500;
+  }
+  .dark .icon-btn {
+    @apply bg-slate-800 border-slate-600 text-slate-300 hover:border-slate-500;
+  }
+  .dark .queue-item {
+    @apply bg-slate-700/60 border-slate-700;
+  }
+  .dark .queue-item:hover {
+    @apply bg-slate-700;
+  }
+  .dark .service-card .waiting,
+  .dark .card h3,
+  .dark .queue-item .tcat,
+  .dark .queue-item .twait,
+  .dark .empty,
+  .dark .stat .l,
+  .dark .board-card .counter-name,
+  .dark .board-card .idle,
+  .dark .next-chip small {
+    @apply text-slate-400;
+  }
+  .dark .board-card.live {
+    @apply border-emerald-500/50;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4),
+      0 18px 40px -12px rgba(16, 185, 129, 0.28);
+  }
+}
